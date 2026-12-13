@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#087f5b"><meta name="description" content="सबके लिए Social — साझा करें, सीखें और जुड़ें।">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="सबके लिए"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>सबके लिए Social</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#home" aria-label="सबके लिए होम"><span class="logo">स</span><span><b>सबके लिए</b><small>हर किसी की आवाज़</small></span></a><div class="top-actions"><button class="round-btn" id="searchBtn" aria-label="खोजें">⌕</button><button class="round-btn" id="noticeBtn" aria-label="सूचनाएं">♧</button></div></header>
+<main id="appMain">
+<section class="page active" id="homePage">
+  <div class="greeting"><div><p class="eyebrow">नमस्ते 👋</p><h1>आज क्या नया है?</h1><p class="sub">कुछ अच्छा देखें, कुछ अच्छा साझा करें।</p></div><span class="free-pill">हमेशा मुफ्त</span></div>
+  <div class="feed-tabs"><button class="feed-tab selected" data-feed="forYou">आपके लिए</button><button class="feed-tab" data-feed="following">Following</button></div>
+  <div class="home-topics" aria-label="पोस्ट का विषय चुनें">
+    <button class="home-topic selected" data-home-topic="सभी">सभी</button>
+    <button class="home-topic" data-home-topic="सीखें">सीखें</button>
+    <button class="home-topic" data-home-topic="मनोरंजन">मनोरंजन</button>
+    <button class="home-topic" data-home-topic="बिजनेस">बिजनेस</button>
+    <button class="home-topic" data-home-topic="प्रकृति">प्रकृति</button>
+  </div>
+  <div id="feed" class="feed"></div>
+  <div id="emptyFeed" class="empty hidden"><div class="empty-icon">🌱</div><b>यहाँ से शुरुआत करें</b><p>पहली पोस्ट साझा करें या लोगों को फॉलो करें।</p><button class="primary-btn" data-go="create">पोस्ट बनाएं</button></div>
+</section>
+<section class="page" id="explorePage"><div class="page-heading"><p class="eyebrow">नई चीजें खोजें</p><h1>Explore</h1><p class="sub">ज्ञान, मनोरंजन और लोगों की प्रतिभा।</p></div><label class="searchbar"><span>⌕</span><input id="exploreSearch" placeholder="लोग या पोस्ट खोजें"></label><div class="topic-chips"><button class="chip active" data-topic="सभी">सभी</button><button class="chip" data-topic="सीखें">सीखें</button><button class="chip" data-topic="मनोरंजन">मनोरंजन</button><button class="chip" data-topic="बिजनेस">बिजनेस</button><button class="chip" data-topic="प्रकृति">प्रकृति</button></div><div id="exploreResults" class="explore-grid"></div></section>
+<section class="page" id="createPage"><div class="page-heading"><p class="eyebrow">अपनी बात साझा करें</p><h1>नई पोस्ट</h1><p class="sub">ऐसा कंटेंट साझा करें जिससे किसी को खुशी, जानकारी या प्रेरणा मिले।</p></div><div class="create-card"><label class="field-label" for="postText">आप क्या साझा करना चाहते हैं?</label><textarea id="postText" maxlength="500" placeholder="यहाँ लिखें..."></textarea><div class="composer-meta"><span id="charCount">0/500</span><span>सम्मानजनक और सुरक्षित रहें ❤️</span></div><label class="field-label" for="postTopic">विषय चुनें</label><select id="postTopic"><option>सीखें</option><option>मनोरंजन</option><option>बिजनेस</option><option>प्रकृति</option><option>दैनिक जीवन</option></select><label class="upload-box" for="postImage"><span class="upload-icon">＋</span><b>फोटो जोड़ें (वैकल्पिक)</b><small>इस डेमो में फोटो इसी डिवाइस पर रहेगी</small><input type="file" id="postImage" accept="image/*"></label><div id="imagePreview" class="image-preview hidden"></div><button id="publishBtn" class="primary-btn full">पोस्ट साझा करें</button><p class="privacy-note">अभी यह शुरुआती डेमो है। पोस्ट केवल इसी ब्राउज़र में सेव होती है, सार्वजनिक रूप से अपलोड नहीं होती।</p></div></section>
+<section class="page" id="profilePage"><div class="page-heading"><p class="eyebrow">आपका स्पेस</p><h1>प्रोफाइल</h1></div><div class="profile-card"><div class="avatar big">आप</div><h2 id="profileName">नए सदस्य</h2><p class="sub">सबके लिए समुदाय का हिस्सा</p><div class="stats"><div><b id="myPostCount">0</b><small>पोस्ट</small></div><div><b id="myLikes">0</b><small>पसंद</small></div><div><b>0</b><small>फॉलोअर्स</small></div></div><button id="editProfile" class="secondary-btn">नाम बदलें</button></div><div class="section-title">मेरी पोस्ट</div><div id="myPosts" class="my-posts"></div><div class="safety-card"><b>आपकी सुरक्षा जरूरी है</b><p>अपनी निजी जानकारी, पता, फोन नंबर या वित्तीय जानकारी सार्वजनिक पोस्ट में साझा न करें।</p></div></section>
+</main>
+<nav class="bottom-nav"><button class="nav-item active" data-page="home"><span>⌂</span><small>होम</small></button><button class="nav-item" data-page="explore"><span>⌕</span><small>खोजें</small></button><button class="nav-create" data-page="create" aria-label="पोस्ट बनाएं">＋</button><button class="nav-item" data-page="inbox"><span>♡</span><small>गतिविधि</small></button><button class="nav-item" data-page="profile"><span>○</span><small>प्रोफाइल</small></button></nav>
+<div id="toast" class="toast" role="status"></div>
+<dialog id="simpleDialog"><form method="dialog" class="dialog-card"><button class="dialog-close" value="cancel" aria-label="बंद करें">×</button><h2 id="dialogTitle">सूचना</h2><div id="dialogContent"></div><button class="primary-btn full" value="cancel">ठीक है</button></form></dialog>
+<script src="app.js"></script>
+<script>
+// PWA registration: installation/offline caching requires HTTPS (or localhost).
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(error => console.warn('PWA setup failed:', error));
+  });
+}
+</script>
+</body></html>
